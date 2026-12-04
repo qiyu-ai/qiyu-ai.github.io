@@ -57,15 +57,15 @@ fetch(API)
   .then(r => r.ok ? r.json() : [])
   .then(files => {
     const box = document.getElementById('posts');
-    const posts = files.filter(f => /\.html$/.test(f.name))
+    const posts = files.filter(f => /\.md$/.test(f.name))
       .sort((a,b) => b.name.localeCompare(a.name)); // 文件名带日期时自动倒序
     if (!posts.length) {
-      box.innerHTML = '<div class="empty">还没有文章，去仓库 <code>posts/</code> 放一个 .html 文件吧。</div>';
+      box.innerHTML = '<div class="empty">还没有笔记，去仓库 <code>posts/</code> 放一个 .md 文件吧。</div>';
       return;
     }
     box.innerHTML = posts.map(f => {
-      const title = f.name.replace(/\.html$/, '').replace(/^\d{4}-\d{2}-\d{2}-?/, '');
-      return '<a class="post" href="posts/' + encodeURIComponent(f.name) + '">' +
+      const title = f.name.replace(/\.md$/, '').replace(/^\d{4}-\d{2}-\d{2}-?/, '');
+      return '<a class="post" href="render.html?file=' + encodeURIComponent(f.name) + '">' +
         '<div class="t">' + title + '</div>' +
         '<div class="d">' + f.name.slice(0,10) + '</div></a>';
     }).join('');
