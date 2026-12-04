@@ -47,9 +47,32 @@
   </header>
 
   <h2>📝 文章</h2>
-  <div class="empty">还没有文章。第一篇写什么好呢？<br>把新文章放进 <code>posts/</code> 目录，再回来加个链接就行。</div>
+  <div id="posts"><div class="empty">加载中…</div></div>
 
   <footer>© 2026 柒渔 · 用 GitHub Pages 搭建</footer>
 </div>
+<script>
+const API = 'https://api.github.com/repos/qiyu-ai/qiyu-ai.github.io/contents/posts';
+fetch(API)
+  .then(r => r.ok ? r.json() : [])
+  .then(files => {
+    const box = document.getElementById('posts');
+    const posts = files.filter(f => /\.(md|html)$/.test(f.name));
+    if (!posts.length) {
+      box.innerHTML = '<div class="empty">还没有文章，去仓库 <code>posts/</code> 目录写一篇吧。</div>';
+      return;
+    }
+    box.innerHTML = posts.map(f => {
+      const title = f.name.replace(/\.(md|html)$/, '');
+      return '<a class="post" href="' + f.html_url + '">' +
+        '<div class="t">' + title + '</div>' +
+        '<div class="d">点击查看</div></a>';
+    }).join('');
+  })
+  .catch(() => {
+    document.getElementById('posts').innerHTML =
+      '<div class="empty">文章加载失败，<a href="https://github.com/qiyu-ai/qiyu-ai.github.io/tree/main/posts">去仓库看看</a>。</div>';
+  });
+</script>
 </body>
 </html>
